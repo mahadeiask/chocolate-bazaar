@@ -1,0 +1,22 @@
+:root {
+  --c1: #f9e4d4; /* پس‌زمینه هلویی روشن */
+  --c2: #d67d3e; /* نارنجی اصلی */
+  --c3: #9c0f48; /* زرشکی-تمشکی */
+  --c4: #470d21; /* زرشکی تیره */
+}
+
+/* Chocolate Bazaar Core - استایل‌های پایه */
+.cb-approx{font-size:.75em;opacity:.7;white-space:nowrap}
+.cb-note{background:var(--c1,#f9e4d4);border:1px solid var(--c2,#d67d3e);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:.95em;line-height:1.8}
+
+.cb-box{border-radius:14px;padding:20px 22px;margin:0 0 24px;line-height:1.9}
+.cb-box h3{margin:0 0 8px;font-size:1.2em}
+.cb-box p{margin:0 0 10px}
+.cb-box--wait{background:var(--c1,#f9e4d4);border:1px solid var(--c2,#d67d3e)}
+.cb-box--pay{background:#f8eaf0;border:1px solid var(--c3,#9c0f48)}
+.cb-box__row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(71,13,33,.16)}
+.cb-box__row span{min-width:90px;opacity:.7}
+.cb-box__row strong{font-size:1.05em}
+.cb-box__order{margin-top:12px;font-size:.95em}
+.cb-copy{cursor:pointer;border:0;border-radius:8px;padding:4px 14px;background:var(--c4,#470d21);color:#fff;font:inherit;font-size:.85em}
+.cb-copy:hover{background:var(--c3,#9c0f48)}

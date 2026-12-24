@@ -1,0 +1,210 @@
+:root {
+  --c1: #f9e4d4; /* پس‌زمینه هلویی روشن */
+  --c2: #d67d3e; /* نارنجی اصلی */
+  --c3: #9c0f48; /* زرشکی-تمشکی */
+  --c4: #470d21; /* زرشکی تیره */
+}
+
+/* Chocolate Bazaar - استایل ورود و ثبت‌نام (ریسپانسیو، راست‌چین)
+   رنگ‌ها را با تغییر متغیرهای زیر عوض کنید. */
+.cb-auth {
+  --cb-primary: var(--c2, #d67d3e);
+  --cb-primary-dark: var(--c4, #470d21);
+  --cb-soft: var(--c1, #f9e4d4);
+  --cb-bg: #ffffff;
+  --cb-text: var(--c4, #470d21);
+  --cb-muted: #806b70;
+  --cb-border: #e8cbbb;
+  --cb-danger: #b42318;
+  --cb-danger-bg: #fdecea;
+  --cb-success: #1f7a4d;
+  --cb-success-bg: #e8f6ee;
+  --cb-info-bg: #fff6e0;
+  --cb-radius: 16px;
+  --cb-field-h: 50px;
+
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  flex: 1 1 100%;
+  align-self: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding: clamp(12px, 4vw, 40px) 12px;
+  font-family: inherit;
+  color: var(--cb-text);
+  line-height: 1.8;
+  direction: rtl;
+}
+.cb-auth *, .cb-auth *::before, .cb-auth *::after { box-sizing: border-box; }
+.cb-auth [hidden] { display: none !important; }
+
+.cb-auth__card {
+  width: 100%;
+  max-width: var(--cb-width, 480px);
+  background: var(--cb-bg);
+  border: 1px solid var(--cb-border);
+  border-radius: var(--cb-radius);
+  box-shadow: 0 10px 30px rgba(80, 46, 29, .08);
+  padding: clamp(18px, 5vw, 32px);
+}
+
+.cb-auth__head { text-align: center; margin-bottom: 18px; }
+.cb-auth__title { margin: 0 0 6px; font-size: clamp(1.25rem, 4.5vw, 1.55rem); line-height: 1.5; color: var(--cb-text); }
+.cb-auth__sub { margin: 0; font-size: .95rem; color: var(--cb-muted); }
+
+/* پیشرفت ثبت‌نام */
+.cb-progress { list-style: none; display: flex; gap: 6px; margin: 0 0 18px; padding: 0; }
+.cb-progress li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .78rem; color: var(--cb-muted); position: relative; }
+.cb-progress li span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--cb-soft); border: 1px solid var(--cb-border); font-weight: 700; }
+.cb-progress li em { font-style: normal; text-align: center; }
+.cb-progress li.is-active { color: var(--cb-primary); font-weight: 700; }
+.cb-progress li.is-active span { background: var(--cb-primary); border-color: var(--cb-primary); color: #fff; }
+.cb-progress li.is-done span { background: var(--cb-success); border-color: var(--cb-success); color: #fff; }
+
+/* پیام‌ها */
+.cb-notice, .cb-msg { border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: .92rem; }
+.cb-notice { background: var(--cb-info-bg); border: 1px solid #f0d58a; }
+.cb-msg { border: 1px solid transparent; }
+.cb-msg--error { background: var(--cb-danger-bg); color: var(--cb-danger); border-color: #f3b9b3; }
+.cb-msg--success { background: var(--cb-success-bg); color: var(--cb-success); border-color: #b6e0c8; }
+.cb-msg--info { background: var(--cb-info-bg); color: #7a4b00; border-color: #f0d58a; }
+.cb-msg__action { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* فیلدها */
+.cb-field { margin-bottom: 14px; }
+.cb-field > label { display: block; margin-bottom: 6px; font-size: .92rem; font-weight: 700; }
+.cb-opt { font-weight: 400; color: var(--cb-muted); font-size: .85em; }
+.cb-hint { display: block; margin-top: 4px; font-size: .8rem; color: var(--cb-muted); }
+
+.cb-auth input[type=text], .cb-auth input[type=tel], .cb-auth input[type=email], .cb-auth input[type=password], .cb-auth textarea {
+  display: block; width: 100%; min-height: var(--cb-field-h); margin: 0; padding: 10px 14px;
+  font: inherit; font-size: 16px; /* جلوگیری از زوم خودکار در iOS */
+  color: var(--cb-text); background: #fff; border: 1.5px solid var(--cb-border); border-radius: 12px; box-shadow: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.cb-auth textarea { resize: vertical; min-height: 96px; }
+.cb-auth input:focus, .cb-auth textarea:focus { outline: 0; border-color: var(--cb-primary); box-shadow: 0 0 0 3px rgba(214, 125, 62, .18); }
+.cb-auth input:disabled { background: var(--cb-soft); cursor: not-allowed; }
+.cb-auth input[dir=ltr]::placeholder { text-align: right; }
+
+.cb-inline { display: flex; gap: 8px; align-items: stretch; }
+.cb-inline input { flex: 1 1 auto; min-width: 0; }
+.cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* دکمه‌ها */
+.cb-auth button.cb-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--cb-field-h); padding: 0 20px;
+  font: inherit; font-weight: 700; font-size: 1rem; line-height: 1; border-radius: 12px; border: 1.5px solid transparent; cursor: pointer;
+  transition: background .15s, opacity .15s, transform .05s;
+}
+.cb-auth button.cb-btn:active { transform: translateY(1px); }
+.cb-auth button.cb-btn--primary { width: 100%; background: var(--cb-primary); color: #fff; }
+.cb-auth button.cb-btn--primary:hover { background: var(--cb-primary-dark); }
+.cb-auth button.cb-btn--ghost { background: transparent; color: var(--cb-primary); border-color: var(--cb-border); }
+.cb-auth button.cb-btn--ghost:hover { background: var(--cb-soft); }
+.cb-auth button.cb-btn:disabled { opacity: .55; cursor: not-allowed; }
+.cb-auth button.cb-btn.is-busy { position: relative; color: transparent; }
+.cb-auth button.cb-btn.is-busy::after { content: ""; position: absolute; width: 20px; height: 20px; border: 3px solid rgba(255, 255, 255, .4); border-top-color: #fff; border-radius: 50%; animation: cb-spin .7s linear infinite; }
+.cb-auth button.cb-btn--ghost.is-busy::after { border-color: rgba(71, 13, 33, .25); border-top-color: var(--cb-primary); }
+@keyframes cb-spin { to { transform: rotate(360deg); } }
+
+.cb-actions { display: flex; gap: 10px; }
+.cb-actions .cb-btn { flex: 1 1 0; width: auto; }
+.cb-actions .cb-btn--primary { flex: 2 1 0; }
+
+.cb-auth button.cb-link { display: block; margin: 14px auto 0; padding: 6px 4px; background: none; border: 0; font: inherit; font-size: .92rem; color: var(--cb-primary); text-decoration: underline; cursor: pointer; }
+.cb-auth button.cb-link:disabled { color: var(--cb-muted); text-decoration: none; cursor: default; }
+.cb-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.cb-row .cb-link { margin-top: 10px; }
+
+/* کد تأیید */
+.cb-info { margin: 0 0 14px; text-align: center; font-size: .95rem; }
+.cb-otp { display: flex; justify-content: center; gap: clamp(6px, 2vw, 12px); margin-bottom: 14px; }
+.cb-auth input.cb-otp__box {
+  width: clamp(44px, 15vw, 62px); height: clamp(52px, 16vw, 66px); min-height: 0; padding: 0;
+  text-align: center; font-size: 1.5rem; font-weight: 700;
+}
+.cb-timer { margin: 0 0 14px; text-align: center; font-size: .88rem; color: var(--cb-muted); }
+
+/* لیست جستجوپذیر */
+.cb-combo { position: relative; }
+.cb-combo__list {
+  position: absolute; z-index: 30; top: calc(100% + 4px); right: 0; left: 0; margin: 0; padding: 4px; list-style: none;
+  max-height: 240px; overflow-y: auto; background: #fff; border: 1.5px solid var(--cb-border); border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .14); -webkit-overflow-scrolling: touch;
+}
+.cb-combo__opt, .cb-combo__empty { margin: 0; padding: 10px 12px; border-radius: 8px; font-size: .95rem; }
+.cb-combo__opt { cursor: pointer; }
+.cb-combo__opt:hover, .cb-combo__opt.is-active { background: var(--cb-soft); color: var(--cb-primary); }
+.cb-combo__empty { color: var(--cb-muted); }
+
+/* صفحه‌های خیلی کوچک */
+@media (max-width: 400px) {
+  .cb-grid { grid-template-columns: 1fr; gap: 0; }
+  .cb-progress li em { display: none; }
+  .cb-actions { flex-direction: column-reverse; }
+  .cb-actions .cb-btn, .cb-actions .cb-btn--primary { flex: none; width: 100%; }
+}
+@media (max-width: 340px) {
+  .cb-auth { padding-left: 6px; padding-right: 6px; }
+  .cb-auth__card { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-auth * { transition: none !important; animation: none !important; }
+}
+
+/* لوگو */
+.cb-auth__logo { display: block; max-width: 160px; max-height: 80px; width: auto; height: auto; margin: 0 auto 12px; object-fit: contain; }
+
+/* ورود: فراموشی رمز، جداکننده، سوییچ ثبت‌نام */
+.cb-forgot { margin: -4px 0 14px; text-align: left; }
+.cb-auth button.cb-link--inline { display: inline; margin: 0; padding: 0; font-weight: 700; }
+.cb-auth button.cb-btn--block { width: 100%; }
+.cb-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--cb-muted); font-size: .85rem; }
+.cb-divider::before, .cb-divider::after { content: ""; flex: 1; height: 1px; background: var(--cb-border); }
+.cb-switch { margin: 18px 0 0; text-align: center; font-size: .95rem; color: var(--cb-muted); }
+
+/* پیام تأیید ایمیل و خطای فیلد رمز */
+.cb-notice--ok { background: var(--cb-success-bg); border-color: #b6e0c8; color: var(--cb-success); }
+.cb-auth input.is-invalid { border-color: var(--cb-danger); box-shadow: 0 0 0 3px rgba(180, 35, 24, .12); }
+
+/* نوار پیش‌نمایش مدیر */
+.cb-preview { margin: 0 0 16px; padding: 10px 12px; border: 1px dashed var(--cb-primary); border-radius: 12px; background: var(--cb-soft); font-size: .82rem; line-height: 1.7; }
+.cb-preview strong { color: var(--cb-primary); }
+.cb-preview__btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cb-auth .cb-preview__btns button { min-height: 32px; padding: 0 10px; border: 1px solid var(--cb-border); border-radius: 8px; background: #fff; color: var(--cb-text); font: inherit; font-size: .8rem; cursor: pointer; }
+.cb-auth .cb-preview__btns button:hover { border-color: var(--cb-primary); color: var(--cb-primary); }
+
+/* ==========================================================================
+   صفحه‌ی ورود تمام‌صفحه (/login/): وسط‌چین، بدون اسکرول صفحه
+   ========================================================================== */
+body.cb-login-page { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; font-family: var(--cb-font, inherit); background: radial-gradient(900px 520px at 85% -5%, rgba(214, 125, 62, .28), transparent 60%), radial-gradient(700px 420px at 0 100%, rgba(156, 15, 72, .16), transparent 60%), linear-gradient(135deg, var(--c3, #9c0f48), var(--c4, #470d21)); }
+.cb-login-wrap { height: 100vh; height: 100dvh; display: grid; place-items: center; padding: 12px; box-sizing: border-box; }
+.cb-login-page .cb-auth { padding: 0; width: 100%; max-height: 100%; flex: none; }
+.cb-login-page .cb-auth__card { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(16px, 2.6vh, 30px) clamp(18px, 3vw, 34px); border: 2px solid rgba(214, 125, 62, .45); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.cb-login-page .cb-auth[data-step="address"] .cb-auth__card { max-width: 660px; }
+.cb-auth__brand { display: inline-block; margin-bottom: 8px; font-weight: 800; font-size: 1.25rem; color: var(--cb-primary-dark); text-decoration: none; }
+.cb-auth__brand img { display: block; max-height: 46px; width: auto; margin: 0 auto; }
+.cb-login-page .cb-auth__head { margin-bottom: 10px; }
+.cb-login-page .cb-auth__title { font-size: 1.35rem; margin-bottom: 2px; }
+.cb-login-page .cb-auth__sub { font-size: .9rem; }
+.cb-login-page .cb-field { margin-bottom: 10px; }
+.cb-login-page .cb-progress { margin-bottom: 12px; }
+.cb-login-page .cb-progress li span { width: 26px; height: 26px; font-size: .85rem; }
+.cb-login-page .cb-notice, .cb-login-page .cb-msg { margin-bottom: 10px; padding: 8px 12px; }
+.cb-login-page .cb-divider { margin: 12px 0; }
+.cb-login-page .cb-switch { margin-top: 12px; }
+
+@media (min-width: 640px) {
+  .cb-login-page [data-step="address"] #cb-form-address { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 14px; grid-auto-flow: dense; }
+  .cb-login-page [data-step="address"] #cb-form-address > .cb-field:nth-child(1), .cb-login-page [data-step="address"] #cb-form-address > .cb-field:nth-child(2) { grid-column: span 3; }
+  .cb-login-page [data-step="address"] #cb-form-address > .cb-field:nth-child(3) { grid-column: span 2; }
+  .cb-login-page [data-step="address"] #cb-form-address > .cb-grid { grid-column: span 4; }
+  .cb-login-page [data-step="address"] #cb-form-address > .cb-field:nth-child(4), .cb-login-page [data-step="address"] #cb-form-address > .cb-actions { grid-column: span 6; }
+  .cb-login-page .cb-auth textarea { min-height: 70px; }
+}
+@media (max-height: 640px) {
+  .cb-login-page .cb-auth__sub { display: none; }
+  .cb-login-page .cb-auth input[type=text], .cb-login-page .cb-auth input[type=tel], .cb-login-page .cb-auth input[type=email], .cb-login-page .cb-auth input[type=password] { min-height: 42px; }
+}
